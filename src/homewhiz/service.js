@@ -156,6 +156,9 @@ export class HomeWhizService {
         })
         .catch(() => {});
     });
+    // The cloud already logs its errors; without a listener, an 'error' event
+    // would throw out of the MQTT callback and stop the container.
+    cloud.on('error', (err) => logger.debug(`HomeWhiz cloud error: ${err.message}`));
     cloud.on('auth-failed', () => {
       this.gladys.setConnectionStatus(false, SIGN_IN_REFUSED).catch(() => {});
     });

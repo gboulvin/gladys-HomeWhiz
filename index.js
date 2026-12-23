@@ -17,6 +17,7 @@ import { HomeWhizService } from './src/homewhiz/service.js';
 import { ACTIONS } from './src/actions.js';
 import { createSceneActions } from './src/scenes.js';
 import { createWidgetRefresher, createWidgets } from './src/widgets.js';
+import { createConnectedListener } from './src/lifecycle.js';
 
 const gladys = new GladysIntegration();
 
@@ -93,10 +94,15 @@ gladys.onConfigUpdated(async (newConfig) => {
 });
 
 // --- Connection lifecycle -------------------------------------------------------
-gladys.on('connected', async () => {
-  config = normalizeConfig(await gladys.getConfig());
-  await restart();
-});
+gladys.on(
+  'connected',
+  createConnectedListener(gladys, {
+    configure: (newConfig) => {
+      config = normalizeConfig(newConfig);
+    },
+    restart,
+  }),
+);
 
 // --- Graceful shutdown ------------------------------------------------------------
 gladys.handleShutdown(async (signal) => {
