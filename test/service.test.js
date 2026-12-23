@@ -204,3 +204,8 @@ test('the configurations are cached between starts', async () => {
   await service.refreshAppliances();
   assert.equal(downloads, 4);
 });
+
+test('a cloud error event does not throw out of the cloud callback', async () => {
+  const { cloud } = await startedService();
+  assert.doesNotThrow(() => cloud.emit('error', new Error('MQTT connection refused')));
+});
