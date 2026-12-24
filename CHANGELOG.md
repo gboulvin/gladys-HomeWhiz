@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -43,5 +45,6 @@ the notes of the version's GitHub Release.
   program names, widgets, scene cards and user documentation.
 - `SECURITY.md`, `CLAUDE.md` and third-party notices.
 
-[Unreleased]: https://github.com/gboulvin/gladys-HomeWhiz/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-HomeWhiz/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/gboulvin/gladys-HomeWhiz/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gboulvin/gladys-HomeWhiz/releases/tag/v1.0.0
